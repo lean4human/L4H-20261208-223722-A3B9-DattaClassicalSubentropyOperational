@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A singleton alphabet occurs at n = 0. Zero and repeated entries are allowed.",
+      "clause": "finite-input-law",
+      "conclusion": "The identity must hold for every specified input law.",
+      "definitions": "Fin (n + 1) labels the same cyclic alphabet after choosing the residue representatives.",
+      "dependencies": "Section 2.6, p. 11, equation (20) and the preceding definition of X.",
+      "hypotheses": "Each probability is nonnegative and the probabilities sum to one.",
+      "nonvacuity": "For each size the point masses and uniform law satisfy the assumptions.",
+      "quantifiers": "All sizes N = n + 1 and all real probability vectors on that alphabet.",
+      "scope_and_credit": "The paper orders the probabilities without loss of generality. The simplex average of the output entropy is invariant under permutations of p by the change of variables in equation (26).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero-dimensional Lebesgue product is the point mass at the unique point, and 0! = 1.",
+      "clause": "uniform-simplex-law",
+      "conclusion": "The factor n! gives exactly the uniform simplex law in equation (3).",
+      "definitions": "Restrict Lebesgue measure to u_i ≥ 0 with sum at most one. Append one minus that sum by Fin.snoc.",
+      "dependencies": "Equations (3)–(4), pp. 1–2, and the normalized average in §2.6, p. 12.",
+      "hypotheses": "The coordinate chart includes the simplex boundary. Its domain has volume 1/n!.",
+      "nonvacuity": "For each N the set of admissible coordinates is nonempty and the scaled measure has mass one.",
+      "quantifiers": "The same probability law is used for each p at fixed N.",
+      "scope_and_credit": "The four authors use the normalized simplex law for the subentropy and for the independently drawn channel parameter.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N = 1 the row is (1). Boundary points can give zero transition probabilities.",
+      "clause": "cyclic-channel",
+      "conclusion": "The stochastic row conditional on i and t is (t_{j−i})_j. The channel reveals the parameter T along with Y.",
+      "definitions": "Fin subtraction implements the residue j−i. Mixing cyclic shifts i↦i+α with weights t_α produces this entry.",
+      "dependencies": "Section 2.6, equations (21), (23), and (28)–(29).",
+      "hypotheses": "The vector t is a probability vector obtained from the simplex coordinates. T is sampled independently of X.",
+      "nonvacuity": "Any shift is obtained from a vertex of the simplex and the uniform parameter law also covers mixtures of shifts.",
+      "quantifiers": "For every input i, simplex point t, and output label j.",
+      "scope_and_credit": "This is the particular classical channel constructed by Datta, Dorlas, Jozsa and Benatti.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The entropy integrand is continuous at zero, and the formula includes repeated entries. At N = 1 the harmonic sum is empty and the dot product is one.",
+      "clause": "subentropy-formula",
+      "conclusion": "The formula is the value of F(p) via equation (4), which applies to any spectrum p by taking the diagonal density matrix with those entries.",
+      "definitions": "Real.negMulLog implements η(s)=−s log s in nats. The finite sum over Icc 2 (n+1) implements C_N.",
+      "dependencies": "Equations (1)–(5) and (20), including the convention at zero and repeated probabilities.",
+      "hypotheses": "The dot product is in [0,1] for probability vectors p and t.",
+      "nonvacuity": "The integrand is continuous on the compact simplex and the measure is finite.",
+      "quantifiers": "For every positive finite alphabet size N, this definition applies to every nonnegative input vector p of total mass one.",
+      "scope_and_credit": "The authors' equivalent integral representation realizes the same classical subentropy as the continuous spectral formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All entropies use the continuous value at zero. For a singleton alphabet both terms vanish.",
+      "clause": "mutual-information",
+      "conclusion": "By the entropy formula for conditional mutual information and the chain rule, the integral is I(X;T,Y).",
+      "definitions": "The first term is the entropy of the Y marginal at t. The second is the p-weighted entropy of the conditional Y rows.",
+      "dependencies": "Proposition 7 and equations (23)–(29), pp. 11–12.",
+      "hypotheses": "Independence ensures that the weights at fixed t are p. The normalized simplex law is the law of T.",
+      "nonvacuity": "The finite entropy sums are bounded on the simplex. An arbitrary valid p defines each channel marginal.",
+      "quantifiers": "For each p, take the conditional entropy difference at each parameter value and integrate over T.",
+      "scope_and_credit": "The averaged entropy difference implements the authors' mutual information for the two-component output.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N = 1 both sides are zero. For a point mass input the two entropy terms are identical and equation (5) gives zero subentropy.",
+      "clause": "operational-equality",
+      "conclusion": "The equality is the affirmative answer in equation (30).",
+      "definitions": "The left side is the normalized integral formula for subentropy. The right side is the conditional entropy difference integrated over the same simplex.",
+      "dependencies": "Section 1, p. 4, §2.6, Proposition 7 and equations (26)–(30).",
+      "hypotheses": "Only nonnegativity and total mass one are imposed on p.",
+      "nonvacuity": "At N = 2 the uniform input gives log 2 − 1/2 on both sides.",
+      "quantifiers": "Universal in the finite size and law quantified immediately above the equality.",
+      "scope_and_credit": "All four authors ask and prove the equality in arXiv:1310.1312v1. The capacity formula in equation (31) follows by maximizing the equality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b8ca9c58a57f9a282e9984a75a1e479153cef247e4d0a9374f86b542d763f646",
+  "repository": "lean4human/L4H-20261208-223722-A3B9-DattaClassicalSubentropyOperational",
+  "reviewer_operation": "site-review-nuSjm4Fjaja0dZK3lK-FP3yU93sE-V1Zub7GKKAzYVc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed arXiv version identifies all four authors and asks the question in §1, printed p. 4, then restates it in §2.6. Equations (21) and (23) specify the exact cyclic channel. For each t the conditional output rows are permutations of t. The normalized simplex law is also invariant under coordinate permutations, so the averaged output entropy is N times the integral of η(p·t). The averaged row entropy is C_N by equation (5). Their difference is Q(X) by equation (4), giving Proposition 7 and equation (27). The chain rule and independence yield equation (30). The frozen manuscript and Target.lean retain this equality, including all finite sizes and degenerate input laws. The authors give the complete written proof in this version, which supports the written-result registration and the proved-in-source tag.",
+  "source_digest": "9e87fcbb6c08e5b67065611243f57a381fa3fac57481ba7c2967b5a9de9e190d",
+  "target_id": "proposition"
+}
