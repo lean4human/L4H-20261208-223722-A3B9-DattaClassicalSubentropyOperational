@@ -24,6 +24,30 @@
           "value": "该等式表明，对一个有限字母表上的每种输入分布，经典子熵都等于同一显式经典信道传递的互信息。"
         }
       },
+      "review": {
+        "boundary_cases": "All zero and repeated probability entries permitted by normalization are included. For N=1 the point mass channel has zero mutual information and the subentropy formula is zero.",
+        "correspondence": {
+          "conclusion": "Q(X)=I(X;W(X)) for W(X)=(T,Y), where Y conditional on X=i and T=t has law j↦t_{j−i}.",
+          "correspondence": "Index the cyclic symbols by Fin (n + 1). The last coordinate in Fin.snoc enforces the simplex sum constraint. Given t, the input mixture gives the Y marginal, and subtracting the p-weighted row entropy implements conditional mutual information. Integrating over the normalized law and using I(X;T)=0 gives equation (29). For each fixed j, i↦j−i permutes the simplex coordinates, so the integral is invariant under rearranging the p entries and the paper's ordering convention can be dropped.",
+          "definitions": "Use N=n+1, the simplex chart and normalized Lebesgue law in equation (3), subentropy from equations (2), (4), and (20), and the cyclic channel from equations (21) and (23).",
+          "hypotheses": "A nonempty finite alphabet and an arbitrary nonnegative input law of total mass one. The channel draws T independently with the uniform simplex law. Natural logs extend the entropy integrand continuously at zero.",
+          "reviewer": "site-review-nuSjm4Fjaja0dZK3lK-FP3yU93sE-V1Zub7GKKAzYVc",
+          "scope": "The registration covers the full finite-alphabet operational equality. The capacity bound is its maximization consequence. The same paper separately poses subadditivity and the conditional subentropy guessing bound.",
+          "source_statement": "Properties of subentropy, arXiv:1310.1312v1, printed p. 4 final paragraph and §2.6 pp. 10–12, with the affirmative answer in equation (30)."
+        },
+        "dependencies": "Equations (1)–(5) and (20)–(30). The paper uses symmetry of the normalized simplex law, the entropy moment in equation (5), and the chain rule for mutual information.",
+        "domains": "Fin (n + 1) for the input and output residues, real probability vectors, and the Lebesgue measure of the first n simplex coordinates multiplied by n!.",
+        "evidence": {
+          "audit_sha256": "964126da3fe222a163d85e4eb5b298fc19fe4cf48e683b5f3f3aab984b8f8092",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b8ca9c58a57f9a282e9984a75a1e479153cef247e4d0a9374f86b542d763f646"
+        },
+        "nonvacuity": "Every positive alphabet size admits an input law. With a fixed size, the parameter law and transition rule serve all input laws.",
+        "preparer": "site-publication-c6f490fb27d7082fe23b339a76c852c209908e72",
+        "reviewer": "site-review-nuSjm4Fjaja0dZK3lK-FP3yU93sE-V1Zub7GKKAzYVc",
+        "source_sha256": "9e87fcbb6c08e5b67065611243f57a381fa3fac57481ba7c2967b5a9de9e190d",
+        "target_digest": "64fb31d2c2b48fc4c05fbcd6257b49d39027f279e6240f7bca69c76b5d0a5eb5"
+      },
       "source": {
         "authors": [
           "Nilanjana Datta",
@@ -37,7 +61,7 @@
         "revision": "c6f490fb27d7082fe23b339a76c852c209908e72",
         "sha256": "9e87fcbb6c08e5b67065611243f57a381fa3fac57481ba7c2967b5a9de9e190d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "64fb31d2c2b48fc4c05fbcd6257b49d39027f279e6240f7bca69c76b5d0a5eb5"
     }
   }

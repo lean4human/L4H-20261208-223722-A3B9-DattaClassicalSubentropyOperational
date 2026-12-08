@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(X\\) have law \\(p=(p_i)_{i\\in\\mathbb Z/N\\mathbb Z}\\) on an alphabet of size \\(N\\ge 1\\).",
+      "id": "finite-input-law",
+      "lean_fragment": "∀ (n : ℕ) (p : Fin (n + 1) → ℝ),\n    (∀ i, 0 ≤ p i) → (∑ i, p i) = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\(\\nu_N\\) is normalized Lebesgue measure in the first \\(N-1\\) simplex coordinates, with density factor \\((N-1)!\\) and last coordinate \\(1-\\sum_{i=0}^{N-2} t_i\\).",
+      "id": "uniform-simplex-law",
+      "lean_fragment": "(n.factorial : ℝ≥0∞) • volume.restrict (dattaSimplexCoords n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Given \\(X=i\\) and \\(T=t\\), draw \\(Y=j\\) with probability \\(t_{j-i}\\), with indices taken modulo \\(N\\). The channel output is \\(W(X)=(T,Y)\\).",
+      "id": "cyclic-channel",
+      "lean_fragment": "t (j - i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\(Q(X)=N\\int_{\\Delta_N}\\eta(\\sum_i p_i t_i)\\,d\\nu_N(t)-\\sum_{k=2}^N 1/k\\)",
+      "id": "subentropy-formula",
+      "lean_fragment": "(n + 1 : ℝ) *\n    (∫ u, Real.negMulLog (∑ i, p i * dattaSimplexPoint u i) ∂dattaSimplexLaw n) -\n    ∑ k ∈ Finset.Icc 2 (n + 1), (1 : ℝ) / k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\int_{\\Delta_N}\\left[H(r_t)-\\sum_i p_i H\\bigl((t_{j-i})_j\\bigr)\\right]d\\nu_N(t).",
+      "id": "mutual-information",
+      "lean_fragment": "dattaShannonEntropy (fun j => ∑ i, p i * dattaCyclicChannel (dattaSimplexPoint u) i j) -\n    ∑ i, p i * dattaShannonEntropy (dattaCyclicChannel (dattaSimplexPoint u) i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Q(X)=I(X;W(X)).",
+      "id": "operational-equality",
+      "lean_fragment": "dattaClassicalSubentropy p = dattaChannelMutualInformation p",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-c6f490fb27d7082fe23b339a76c852c209908e72",
+  "reading": {
+    "en": {
+      "contribution": "For each finite alphabet the paper constructs one channel that samples and reveals a uniform simplex parameter and applies a cyclic shift with the sampled weights. Its mutual information equals the subentropy for every input law.",
+      "credit": "Nilanjana Datta, Tony Dorlas, Richard Jozsa and Fabio Benatti pose the question in §1 and §2.6 of arXiv:1310.1312v1 and prove the equality in Proposition 7 and equations (27)–(30).",
+      "motivation": "The paper asks whether the same subentropy functional has an operational interpretation for a classical input distribution.",
+      "statement": "Let \\(X\\) have law \\(p=(p_i)_{i\\in\\mathbb Z/N\\mathbb Z}\\) on an alphabet of size \\(N\\ge 1\\). Draw \\(T=(T_a)_{a\\in\\mathbb Z/N\\mathbb Z}\\) independently of \\(X\\), uniformly from the probability simplex \\(\\Delta_N\\). Given \\(X=i\\) and \\(T=t\\), draw \\(Y=j\\) with probability \\(t_{j-i}\\), with indices taken modulo \\(N\\). The channel output is \\(W(X)=(T,Y)\\).\n\nProve that the classical subentropy of \\(X\\) is the mutual information\n\\[\nQ(X)=I(X;W(X)).\n\\]\nWith \\(H(q)=-\\sum_j q_j\\log q_j\\) and \\(r_t(j)=\\sum_i p_i t_{j-i}\\), the mutual information in the Lean target is\n\\[\n\\int_{\\Delta_N}\\left[H(r_t)-\\sum_i p_i H\\bigl((t_{j-i})_j\\bigr)\\right]d\\nu_N(t).\n\\]",
+      "title": "Operational interpretation of classical subentropy (Datta–Dorlas–Jozsa–Benatti)"
+    },
+    "zh": {
+      "contribution": "对每个有限字母表，论文构造同一个信道。信道均匀抽取并输出单纯形参数，并按该参数随机循环移位。对每个输入分布，输入输出互信息等于子熵。",
+      "credit": "Nilanjana Datta、Tony Dorlas、Richard Jozsa 与 Fabio Benatti 在 arXiv:1310.1312v1 的 §1 和 §2.6 提出问题，并由命题 7 及式（27）–（30）证明等式。",
+      "motivation": "论文询问经典输入分布的子熵能否用经典信息论中的操作量来解释。",
+      "statement": "设 \\(X\\) 在大小为 \\(N\\ge 1\\) 的字母表上的分布为 \\(p=(p_i)_{i\\in\\mathbb Z/N\\mathbb Z}\\)。从概率单纯形 \\(\\Delta_N\\) 上均匀抽取 \\(T=(T_a)_{a\\in\\mathbb Z/N\\mathbb Z}\\)，使其独立于 \\(X\\)。给定 \\(X=i\\) 和 \\(T=t\\)，以概率 \\(t_{j-i}\\) 取 \\(Y=j\\)，下标按模 \\(N\\) 计算。信道的输出为 \\(W(X)=(T,Y)\\)。\n\n证明 \\(X\\) 的经典子熵等于互信息\n\\[\nQ(X)=I(X;W(X)).\n\\]\n记 \\(H(q)=-\\sum_j q_j\\log q_j\\)、\\(r_t(j)=\\sum_i p_i t_{j-i}\\)，Lean 目标中的互信息写为\n\\[\n\\int_{\\Delta_N}\\left[H(r_t)-\\sum_i p_i H\\bigl((t_{j-i})_j\\bigr)\\right]d\\nu_N(t).\n\\]",
+      "title": "经典子熵的操作意义（Datta–Dorlas–Jozsa–Benatti）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-223722-A3B9-DattaClassicalSubentropyOperational",
+  "review_scope": {
+    "boundary_cases": "All zero and repeated probability entries permitted by normalization are included. For N=1 the point mass channel has zero mutual information and the subentropy formula is zero.",
+    "correspondence": {
+      "conclusion": "Q(X)=I(X;W(X)) for W(X)=(T,Y), where Y conditional on X=i and T=t has law j↦t_{j−i}.",
+      "correspondence": "Index the cyclic symbols by Fin (n + 1). The last coordinate in Fin.snoc enforces the simplex sum constraint. Given t, the input mixture gives the Y marginal, and subtracting the p-weighted row entropy implements conditional mutual information. Integrating over the normalized law and using I(X;T)=0 gives equation (29). For each fixed j, i↦j−i permutes the simplex coordinates, so the integral is invariant under rearranging the p entries and the paper's ordering convention can be dropped.",
+      "definitions": "Use N=n+1, the simplex chart and normalized Lebesgue law in equation (3), subentropy from equations (2), (4), and (20), and the cyclic channel from equations (21) and (23).",
+      "hypotheses": "A nonempty finite alphabet and an arbitrary nonnegative input law of total mass one. The channel draws T independently with the uniform simplex law. Natural logs extend the entropy integrand continuously at zero.",
+      "reviewer": "site-review-nuSjm4Fjaja0dZK3lK-FP3yU93sE-V1Zub7GKKAzYVc",
+      "scope": "The registration covers the full finite-alphabet operational equality. The capacity bound is its maximization consequence. The same paper separately poses subadditivity and the conditional subentropy guessing bound.",
+      "source_statement": "Properties of subentropy, arXiv:1310.1312v1, printed p. 4 final paragraph and §2.6 pp. 10–12, with the affirmative answer in equation (30)."
+    },
+    "dependencies": "Equations (1)–(5) and (20)–(30). The paper uses symmetry of the normalized simplex law, the entropy moment in equation (5), and the chain rule for mutual information.",
+    "domains": "Fin (n + 1) for the input and output residues, real probability vectors, and the Lebesgue measure of the first n simplex coordinates multiplied by n!.",
+    "nonvacuity": "Every positive alphabet size admits an input law. With a fixed size, the parameter law and transition rule serve all input laws.",
+    "preparer": "site-publication-c6f490fb27d7082fe23b339a76c852c209908e72",
+    "reviewer": "site-review-nuSjm4Fjaja0dZK3lK-FP3yU93sE-V1Zub7GKKAzYVc",
+    "source_sha256": "9e87fcbb6c08e5b67065611243f57a381fa3fac57481ba7c2967b5a9de9e190d",
+    "target_digest": "64fb31d2c2b48fc4c05fbcd6257b49d39027f279e6240f7bca69c76b5d0a5eb5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Nilanjana Datta",
+      "Tony Dorlas",
+      "Richard Jozsa",
+      "Fabio Benatti"
+    ],
+    "locator": "arXiv:1310.1312v1, §1, printed p. 4, final paragraph, and §2.6, printed pp. 10–12, especially Proposition 7 and equation (30).",
+    "path": "README.md",
+    "prior_credit": "Datta, Dorlas, Jozsa and Benatti ask the question and prove the full finite-alphabet identity in the same version. Proposition 7 averages the mutual information of the cyclic stochastic maps over the uniform simplex. Independence of the simplex variable and the input and the mutual information chain rule yield equation (30). The capacity bound in equation (31) is a consequence by maximization over input laws.",
+    "revision": "c6f490fb27d7082fe23b339a76c852c209908e72",
+    "sha256": "9e87fcbb6c08e5b67065611243f57a381fa3fac57481ba7c2967b5a9de9e190d"
+  },
+  "source_digest": "9e87fcbb6c08e5b67065611243f57a381fa3fac57481ba7c2967b5a9de9e190d",
+  "sources": {
+    "README.md": {
+      "sha256": "9e87fcbb6c08e5b67065611243f57a381fa3fac57481ba7c2967b5a9de9e190d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog\nimport Mathlib.Data.Fin.Tuple.Basic\nimport Mathlib.MeasureTheory.Integral.Bochner.Set\nimport Mathlib.MeasureTheory.Measure.Lebesgue.Basic\n\nopen MeasureTheory\nopen scoped BigOperators ENNReal\n\n/-- The first `n` coordinates of the simplex for an alphabet of size `n + 1`. -/\ndef dattaSimplexCoords (n : ℕ) : Set (Fin n → ℝ) :=\n  {u | (∀ i, 0 ≤ u i) ∧ (∑ i, u i) ≤ 1}\n\n/-- Recover the last simplex coordinate from the sum constraint. -/\ndef dattaSimplexPoint {n : ℕ} (u : Fin n → ℝ) : Fin (n + 1) → ℝ :=\n  Fin.snoc u (1 - ∑ i, u i)\n\n/-- The uniform simplex law in the coordinates of equation (3). -/\nnoncomputable def dattaSimplexLaw (n : ℕ) : Measure (Fin n → ℝ) :=\n  (n.factorial : ℝ≥0∞) • volume.restrict (dattaSimplexCoords n)\n\n/-- Classical subentropy from equations (2), (4), and (20). -/\nnoncomputable def dattaClassicalSubentropy {n : ℕ} (p : Fin (n + 1) → ℝ) : ℝ :=\n  (n + 1 : ℝ) *\n    (∫ u, Real.negMulLog (∑ i, p i * dattaSimplexPoint u i) ∂dattaSimplexLaw n) -\n    ∑ k ∈ Finset.Icc 2 (n + 1), (1 : ℝ) / k\n\n/-- The conditional output probability at `j` given input `i` and simplex point `t`.\nSubtraction on `Fin (n + 1)` is modulo the alphabet size. -/\ndef dattaCyclicChannel {n : ℕ} (t : Fin (n + 1) → ℝ) (i j : Fin (n + 1)) : ℝ :=\n  t (j - i)\n\n/-- Shannon entropy in nats of a probability vector on the channel alphabet. -/\nnoncomputable def dattaShannonEntropy {n : ℕ} (q : Fin (n + 1) → ℝ) : ℝ :=\n  ∑ j, Real.negMulLog (q j)\n\n/-- Mutual information with the output `(T,Y)`. Independence of `T` and the input\ngives the average of `H(Y | T=t) - H(Y | X,T=t)`. -/\nnoncomputable def dattaChannelMutualInformation {n : ℕ} (p : Fin (n + 1) → ℝ) : ℝ :=\n  ∫ u,\n    dattaShannonEntropy (fun j => ∑ i, p i * dattaCyclicChannel (dattaSimplexPoint u) i j) -\n    ∑ i, p i * dattaShannonEntropy (dattaCyclicChannel (dattaSimplexPoint u) i)\n    ∂dattaSimplexLaw n\n\n/-- The operational interpretation in Section 2.6, equation (30). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (p : Fin (n + 1) → ℝ),\n    (∀ i, 0 ≤ p i) → (∑ i, p i) = 1 →\n    dattaClassicalSubentropy p = dattaChannelMutualInformation p\n",
+    "state": "preparing",
+    "target_digest": "64fb31d2c2b48fc4c05fbcd6257b49d39027f279e6240f7bca69c76b5d0a5eb5"
+  },
+  "target_id": "proposition"
+}
