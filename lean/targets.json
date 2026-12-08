@@ -9,5 +9,36 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-223722-A3B9-DattaClassicalSubentropyOperational",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let \\(X\\) have law \\(p=(p_i)_{i\\in\\mathbb Z/N\\mathbb Z}\\) on an alphabet of size \\(N\\ge 1\\). Draw \\(T=(T_a)_{a\\in\\mathbb Z/N\\mathbb Z}\\) independently of \\(X\\), uniformly from the probability simplex \\(\\Delta_N\\). Given \\(X=i\\) and \\(T=t\\), draw \\(Y=j\\) with probability \\(t_{j-i}\\), with indices taken modulo \\(N\\). The channel output is \\(W(X)=(T,Y)\\).\n\nProve that the classical subentropy of \\(X\\) is the mutual information\n\\[\nQ(X)=I(X;W(X)).\n\\]\nWith \\(H(q)=-\\sum_j q_j\\log q_j\\) and \\(r_t(j)=\\sum_i p_i t_{j-i}\\), the mutual information in the Lean target is\n\\[\n\\int_{\\Delta_N}\\left[H(r_t)-\\sum_i p_i H\\bigl((t_{j-i})_j\\bigr)\\right]d\\nu_N(t).\n\\]",
+          "title": "Operational interpretation of classical subentropy (Datta–Dorlas–Jozsa–Benatti)",
+          "value": "The equality realizes classical subentropy as the information transmitted by one explicitly specified classical channel for every input law on a fixed finite alphabet."
+        },
+        "zh": {
+          "statement": "设 \\(X\\) 在大小为 \\(N\\ge 1\\) 的字母表上的分布为 \\(p=(p_i)_{i\\in\\mathbb Z/N\\mathbb Z}\\)。从概率单纯形 \\(\\Delta_N\\) 上均匀抽取 \\(T=(T_a)_{a\\in\\mathbb Z/N\\mathbb Z}\\)，使其独立于 \\(X\\)。给定 \\(X=i\\) 和 \\(T=t\\)，以概率 \\(t_{j-i}\\) 取 \\(Y=j\\)，下标按模 \\(N\\) 计算。信道的输出为 \\(W(X)=(T,Y)\\)。\n\n证明 \\(X\\) 的经典子熵等于互信息\n\\[\nQ(X)=I(X;W(X)).\n\\]\n记 \\(H(q)=-\\sum_j q_j\\log q_j\\)、\\(r_t(j)=\\sum_i p_i t_{j-i}\\)，Lean 目标中的互信息写为\n\\[\n\\int_{\\Delta_N}\\left[H(r_t)-\\sum_i p_i H\\bigl((t_{j-i})_j\\bigr)\\right]d\\nu_N(t).\n\\]",
+          "title": "经典子熵的操作意义（Datta–Dorlas–Jozsa–Benatti）",
+          "value": "该等式表明，对一个有限字母表上的每种输入分布，经典子熵都等于同一显式经典信道传递的互信息。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Nilanjana Datta",
+          "Tony Dorlas",
+          "Richard Jozsa",
+          "Fabio Benatti"
+        ],
+        "locator": "arXiv:1310.1312v1, §1, printed p. 4, final paragraph, and §2.6, printed pp. 10–12, especially Proposition 7 and equation (30).",
+        "path": "README.md",
+        "prior_credit": "Datta, Dorlas, Jozsa and Benatti ask the question and prove the full finite-alphabet identity in the same version. Proposition 7 averages the mutual information of the cyclic stochastic maps over the uniform simplex. Independence of the simplex variable and the input and the mutual information chain rule yield equation (30). The capacity bound in equation (31) is a consequence by maximization over input laws.",
+        "revision": "c6f490fb27d7082fe23b339a76c852c209908e72",
+        "sha256": "9e87fcbb6c08e5b67065611243f57a381fa3fac57481ba7c2967b5a9de9e190d"
+      },
+      "state": "preparing",
+      "target_digest": "64fb31d2c2b48fc4c05fbcd6257b49d39027f279e6240f7bca69c76b5d0a5eb5"
+    }
+  }
 }
